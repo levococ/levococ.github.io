@@ -22,24 +22,27 @@
 
   <details>
   <summary><strong>list of articles</strong></summary>
-  <ul>
-    <li>31/12/2026 - <a href="qs01-26">Test basic HTML</a></li>
-  </ul>
+<p>#31/12/2026 <div data-src="posts/page01.html" data-id="t01-26">Test01-26</div></p>
   </details>
 
   <ul>
     <li><a href="https://github.com/levococ">GitHub</a></li>
     <li><a href="mailto: levococ678@gmail.com">Email</a></li>
   </ul>
-  <script>
-  document.querySelectorAll("[data-include]").forEach(async (el) => {
-    const [file, id] = el.dataset.include.split("#");
-    const html = await (await fetch(file)).text();
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    const target = doc.getElementById(id);
-    if (target) el.innerHTML = target.innerHTML;
+<script>
+  document.querySelectorAll('[data-src]').forEach(async box => {
+    try {
+      const res = await fetch(box.dataset.src);
+      if (!res.ok) throw new Error();
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const el = doc.getElementById(box.dataset.id);
+      box.innerHTML = el ? el.innerHTML : 'Content not found.';
+    } catch {
+      box.textContent = 'Failed to load post.';
+    }
   });
-  </script>
-This page was created in late 2026.
+</script>
+<small>This page was created in late 2026.</small>
 </body>
 </html>
