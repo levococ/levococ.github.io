@@ -23,13 +23,14 @@
   <details>
   <summary><strong>list of articles</strong></summary>
   <ul>
-    <li>31/12/2026 - <p data-include="page01.html>Test basic HTML</p></li>
+    <li>31/12/2026 - <a href="index.html/posts/page01.html">Test basic HTML</a></li>
   </ul>
   </details>
-  <p>
-    <a href="https://github.com/levococ">GitHub</a> · 
-    <a href="mailto: levococ678@gmail.com">Email</a>
-  </p>
+
+  <ul>
+    <li><a href="https://github.com/levococ">GitHub</a></li>
+    <li><a href="mailto: levococ678@gmail.com">Email</a></li>
+  </ul>
   <script>
   document.querySelectorAll("[data-include]").forEach(async (el) => {
     const [file, id] = el.dataset.include.split("#");
