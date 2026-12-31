@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Levococ</title>
+    <style>
+  body { font-family: sans-serif; max-width: 640px; margin: 50px auto; padding: 0 20px; line-height: 1.65; background: #fff; color: #000; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+  h2 { border-bottom: 1px solid #000; padding-bottom: 6px; margin-top: 35px; }
+  a { color: #000; text-decoration: none; }
+    </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Hi there, I am Levococ</h1>
+    </div>
+  </header>
+
+  <p>This is my storage space.</p>
+
+  <ul>
+    <li>Test:<span>31-Dec-2026</span></li>
+  </ul>
+
+  <h2>Connect</h2>
+  <p>
+    <a href="https://github.com/levococ">GitHub</a> · 
+    <a href="mailto: levococ678@gmail.com">Email</a>
+  </p>
+  <script>
+  document.querySelectorAll("[data-include]").forEach(async (el) => {
+    const [file, id] = el.dataset.include.split("#");
+    const html = await (await fetch(file)).text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const target = doc.getElementById(id);
+    if (target) el.innerHTML = target.innerHTML;
+  });
+  </script>
+<br>
+<br>
+This page was created in late 2026.
+</body>
+</html>
